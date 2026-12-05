@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>Deux bateaux autonomes : navigation GPS, missions et capture d'un point.</strong><br>
-  Projet DD-Boat, ENSTA Bretagne — lac de Guerlédan.
+  Projet DD-Boat, ENSTA — lac de Guerlédan.
 </p>
 
 <p align="center">
@@ -11,17 +11,19 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/ihm.png" alt="IHM du DD-Boat en simulation : carte du lac, trajectoire et panneau Missions" width="900">
+  <img src="docs/assets/equipe.jpg" alt="L'équipe du projet DD-Boat 2026 avec le bateau" width="900">
 </p>
-<p align="center"><em>IHM en simulation : carte du lac, trajectoire et panneau Missions.</em></p>
+<p align="center"><em>L'équipe du projet DD-Boat 2026 avec le bateau.</em></p>
 
 ## Contexte
 
-Projet DD-Boat 2026, mené à deux à l'ENSTA Bretagne. Deux bateaux autonomes
-échangent leurs positions par UDP, suivent des missions GPS (polygone,
-ralliement, station keeping) et capturent un point à l'aide d'une corde tendue
-entre eux. Le logiciel embarqué expose une IHM web, journalise chaque mission
-en JSONL/KML et peut être testé sans matériel grâce au simulateur.
+Projet DD-Boat 2026, mené à deux à l'ENSTA. Deux bateaux autonomes échangent
+leurs positions par UDP, suivent des missions GPS (polygone, ralliement,
+station keeping) et capturent un point à l'aide d'une corde tendue entre eux.
+Le logiciel embarqué expose une IHM web, journalise chaque mission en JSONL/KML
+et peut être testé sans matériel grâce au simulateur.
+
+Rapport complet : [Duret & Debise — Guerlédan DD-Boat 2026](docs/rapport/Duret_Debise_Guerledan_DDBoat_2026_Rapport.pdf) (PDF, 16 pages).
 
 ## Architecture
 
