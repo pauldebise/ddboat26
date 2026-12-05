@@ -1,9 +1,37 @@
-# ddboat26
+<h1 align="center">DD-Boat 2026</h1>
 
-Projet DD-Boat (géofencing, calibration magnétomètre, pilotage).
+<p align="center">
+  <strong>Deux bateaux autonomes : navigation GPS, missions et capture d'un point.</strong><br>
+  Projet DD-Boat, ENSTA Bretagne — lac de Guerlédan.
+</p>
 
-Voir [CONTRIBUTING.md](CONTRIBUTING.md) pour le workflow Git et les règles de
-collaboration.
+<p align="center">
+  <img src="https://img.shields.io/badge/Language-Python-blue" alt="Python">
+  <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT">
+</p>
+
+<p align="center">
+  <img src="docs/assets/ihm.png" alt="IHM du DD-Boat en simulation : carte du lac, trajectoire et panneau Missions" width="900">
+</p>
+<p align="center"><em>IHM en simulation : carte du lac, trajectoire et panneau Missions.</em></p>
+
+## Contexte
+
+Projet DD-Boat 2026, mené à deux à l'ENSTA Bretagne. Deux bateaux autonomes
+échangent leurs positions par UDP, suivent des missions GPS (polygone,
+ralliement, station keeping) et capturent un point à l'aide d'une corde tendue
+entre eux. Le logiciel embarqué expose une IHM web, journalise chaque mission
+en JSONL/KML et peut être testé sans matériel grâce au simulateur.
+
+## Architecture
+
+<p align="center">
+  <img src="docs/assets/architecture.svg" alt="Architecture logicielle du DD-Boat" width="900">
+</p>
+
+Le GPS et l'IMU alimentent `session.py`, qui exécute les missions et publie
+l'état à l'IHM ; `drivers/ddboatclass.py` transforme la consigne de cap en
+commandes moteur, et `communication.py` échange les positions entre bateaux.
 
 ## Démarrage rapide
 
@@ -47,3 +75,7 @@ python3 ihm_lac.py --bateau --simulation --acceleration 5  # bateau simulé
 
 Les options `--replay`, `--logs DOSSIER` et `--demo` sont décrites dans
 [docs/MISSIONS.md](docs/MISSIONS.md).
+
+## Licence
+
+MIT — voir [LICENSE](LICENSE).

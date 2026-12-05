@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460" role="img" aria-labelledby="title desc">
+  <title id="title">Architecture logicielle du DD-Boat</title>
+  <desc id="desc">GPS et IMU vers session.py, qui exécute les missions, pilote les moteurs via ddboatclass.py, expose une IHM web, échange les positions par UDP et écrit les journaux JSONL et KML.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0969da"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#bc4c00"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8250df"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="460" fill="#f6f8fa"/>
+
+  <text x="40" y="44" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#1f2328">DD-Boat — architecture logicielle</text>
+  <text x="40" y="68" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#57606a">GPS et IMU → missions → moteurs, avec IHM web, échange UDP et journaux.</text>
+
+  <!-- Capteurs -->
+  <rect x="40" y="105" width="160" height="72" rx="8" fill="#ffffff" stroke="#0969da" stroke-width="1.5"/>
+  <text x="60" y="132" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" fill="#0969da">GPS</text>
+  <text x="60" y="153" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#57606a">position NMEA</text>
+
+  <rect x="40" y="205" width="160" height="72" rx="8" fill="#ffffff" stroke="#8250df" stroke-width="1.5"/>
+  <text x="60" y="232" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" fill="#8250df">IMU / compas</text>
+  <text x="60" y="253" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#57606a">cap, accélérations</text>
+
+  <!-- Session -->
+  <rect x="270" y="120" width="230" height="150" rx="10" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+  <text x="290" y="150" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" fill="#0550ae">session.py</text>
+  <text x="290" y="178" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#1f2328">état partagé avec l'IHM</text>
+  <text x="290" y="198" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#1f2328">journal JSONL et KML</text>
+  <text x="290" y="218" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#1f2328">exécution des missions</text>
+  <text x="290" y="246" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#57606a">GPS, IMU, communication, sécurité</text>
+
+  <!-- Logs -->
+  <rect x="560" y="120" width="130" height="80" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text x="578" y="148" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#24292f">logs/</text>
+  <text x="578" y="169" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#57606a">JSONL + KML</text>
+  <text x="578" y="186" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#57606a">par mission</text>
+
+  <!-- IHM -->
+  <rect x="720" y="100" width="230" height="100" rx="8" fill="#ffffff" stroke="#1a7f37" stroke-width="1.5"/>
+  <text x="740" y="128" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" fill="#1a7f37">IHM web</text>
+  <text x="740" y="150" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#57606a">carte + panneaux</text>
+  <text x="740" y="169" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#57606a">missions, journaux</text>
+
+  <!-- Communication -->
+  <rect x="720" y="235" width="230" height="90" rx="8" fill="#ffffff" stroke="#bc4c00" stroke-width="1.5"/>
+  <text x="740" y="263" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" fill="#bc4c00">communication.py</text>
+  <text x="740" y="285" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#57606a">UDP 1–2 Hz</text>
+  <text x="740" y="304" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#57606a">positions entre bateaux</text>
+
+  <!-- Autre bateau -->
+  <rect x="720" y="360" width="230" height="60" rx="8" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5"/>
+  <text x="740" y="386" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#7d4e00">Autre bateau</text>
+  <text x="740" y="406" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#57606a">position, cap, âge</text>
+
+  <!-- Commande moteur -->
+  <rect x="270" y="320" width="230" height="80" rx="8" fill="#ffffff" stroke="#0969da" stroke-width="1.5"/>
+  <text x="290" y="347" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#0550ae">drivers/ddboatclass.py</text>
+  <text x="290" y="369" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#57606a">PID de cap + compensation</text>
+  <text x="290" y="387" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#57606a">de la dérive</text>
+
+  <rect x="560" y="320" width="130" height="80" rx="8" fill="#ffffff" stroke="#1a7f37" stroke-width="1.5"/>
+  <text x="578" y="348" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#1a7f37">Moteurs</text>
+  <text x="578" y="369" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#57606a">Arduino / PWM</text>
+  <text x="578" y="387" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#57606a">gauche / droite</text>
+
+  <!-- Simulation -->
+  <rect x="40" y="320" width="160" height="80" rx="8" fill="#ffffff" stroke="#8250df" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="60" y="347" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#8250df">simulation.py</text>
+  <text x="60" y="369" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#57606a">bateau simulé</text>
+  <text x="60" y="387" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#57606a">tests sans matériel</text>
+
+  <!-- Flèches -->
+  <line x1="200" y1="141" x2="266" y2="158" stroke="#0969da" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <text x="207" y="132" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#0969da">NMEA</text>
+
+  <line x1="200" y1="241" x2="266" y2="226" stroke="#8250df" stroke-width="1.6" marker-end="url(#arrow-purple)"/>
+  <text x="207" y="260" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#8250df">I2C</text>
+
+  <line x1="500" y1="160" x2="716" y2="150" stroke="#1a7f37" stroke-width="1.6" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="590" y="140" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#57606a">HTTP</text>
+
+  <line x1="500" y1="178" x2="556" y2="160" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="512" y="146" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#57606a">journal</text>
+
+  <line x1="500" y1="230" x2="716" y2="270" stroke="#bc4c00" stroke-width="1.6" marker-start="url(#arrow)" marker-end="url(#arrow-orange)"/>
+  <text x="590" y="238" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#bc4c00">UDP</text>
+
+  <line x1="835" y1="325" x2="835" y2="356" stroke="#bc4c00" stroke-width="1.6" marker-start="url(#arrow)" marker-end="url(#arrow-orange)"/>
+  <text x="846" y="345" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#bc4c00">positions</text>
+
+  <line x1="385" y1="270" x2="385" y2="316" stroke="#0969da" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <text x="396" y="298" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#0969da">consigne de cap</text>
+
+  <line x1="500" y1="360" x2="556" y2="360" stroke="#1a7f37" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="508" y="350" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#57606a">PWM</text>
+
+  <line x1="200" y1="340" x2="266" y2="252" stroke="#8250df" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-purple)"/>
+  <text x="205" y="300" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#8250df">mode simulation</text>
+</svg>
